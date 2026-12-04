@@ -3,8 +3,18 @@
 
 # Plexica v2
 
-Multi-tenant SaaS platform. Each tenant runs in an isolated PostgreSQL schema,
-authenticated via a dedicated Keycloak realm, with plugin support through Module Federation.
+**A known structure for agent-built apps.**
+
+Plexica is a multi-tenant SaaS platform with plugins, built so that the code an AI agent
+writes can be checked. There is one way to do each thing: one data-fetching library, one
+form library, one auth store, and no component file over 200 lines. Every feature has an
+end-to-end test that runs through the browser, the API, the database, Keycloak and the event
+bus, with no mocks of core services, and CI refuses the merge when one fails. An agent that
+writes a plugin or a feature works inside these rules. The rules make its work checkable;
+they do not make it correct.
+
+Each tenant runs in an isolated PostgreSQL schema, authenticated via a dedicated Keycloak
+realm, with plugin support through Module Federation.
 
 ## Prerequisites
 
